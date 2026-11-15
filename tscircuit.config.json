@@ -1,29 +1,25 @@
 {
   "mainEntrypoint": "assembly.circuit.tsx",
+  "previewComponentPath": "assembly.circuit.tsx",
+  "siteDefaultComponentPath": "assembly.circuit.tsx",
   "build": {
     "workerTimeoutMs": 1200000
   },
   "ignoredFiles": [
     "node_modules/**",
-    "dist/autorouter-debug/**",
-    "**/*.kicad_prl",
-    "firmware/build/*.map",
-    "**/__pycache__/**",
-    "release/*.zip",
-    "checks/**",
-    "dist/*/kicad/**",
-    "firmware/downloads/**",
-    "routing/candidate.json",
-    "mechanical/cad/*.glb",
-    "mechanical/classic-service/cad/*.glb",
-    "mechanical/classic-service/print-files.zip",
-    "dist/classic-service/**",
-    "manufacturing/current/**",
-    "mechanical/vendor/step/**",
-    "mechanical/vendor/solid/**",
-    "firmware/.deps/**",
-    "firmware/build/cmake/**",
+    "dist/index/**",
+    "dist/assembly/**",
+    "dist/placement/**",
     "dist/checks/**",
-    "dist/placement/**"
+    "dist/pcb.glb",
+    "checks/**",
+    "firmware/.deps/**",
+    "firmware/build/**",
+    "firmware/downloads/**",
+    "mechanical/*.glb",
+    "mechanical/stl/**",
+    "manufacturing/*.zip",
+    "**/__pycache__/**",
+    "routing/candidate.json"
   ]
 }

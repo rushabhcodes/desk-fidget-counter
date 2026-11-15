@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import { readFileSync } from "node:fs"
-import fixture from "./fixtures/v603-ground-pour-gap.json"
+import fixture from "./fixtures/ground-pour-gap.json"
 
 // Load the installed core's private visibility utility from its compiled bundle.
 const bundle = readFileSync(new URL(import.meta.resolve("@tscircuit/core")), "utf8")

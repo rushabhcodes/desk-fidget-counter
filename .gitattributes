@@ -1,12 +1,6 @@
-# Preserve vendor/generated CAD bytes without line-ending conversion.
-*.step binary
-*.stp binary
+# Preserve CAD files and verified upload data byte-for-byte.
 *.obj binary
-*.ply binary
 *.stl binary
+*.step binary
 *.glb binary
-# Keep the checked manufacturer exports byte-for-byte across Git checkouts.
-manufacturing/current/gerbers/** binary
-manufacturing/current/cad/** binary
-manufacturing/current/firmware/** binary
-manufacturing/current/*.csv -text whitespace=cr-at-eol
+manufacturing/*.csv -text whitespace=cr-at-eol

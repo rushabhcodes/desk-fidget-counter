@@ -9,10 +9,10 @@ const labels = (pins: readonly string[]) => Object.fromEntries(pins.map((p,i)=>[
 // Exact imports use different zero angles. Adapt placement, not pad geometry.
 // CAD supplied by this project retains the previous verified package axes.
 export const libraryAngle: Record<string, number> = {
- "W25Q16JVSNIQ":-90, "STM32F072CBT6":-90, "MB85RC256VPNF-G-AMERE2":-90,
+ "W25Q16JVSNIQ":-90, "MB85RC256VPNF-G-AMERE2":-90,
  "USBLC6-2SC6":-90, "SN74LVC2G17DBVR":-90,
  "TPS22919DCKR":180, "TLV75533PDBVR":180,
- "B6B-PH-K-S(LF)(SN)":180, "2.54-1*8":180,
+ "B6B-PH-K-S(LF)(SN)":180,
 }
 export function JlcChip(props: any) {
  const {manufacturerPartNumber:mpn,pcbRotation=0,cadModel,...rest}=props

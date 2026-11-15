@@ -1,6 +1,6 @@
 # Firmware 6.0.0 / RP2040 PCB F1
 
-The included `build/desk-knob.uf2`, `.bin` and `.hex` target **RP2040 PCB F1**, with external **Winbond W25Q16JVSNIQ 2 MB flash** at **0x10000000**. They do not target the earlier STM32 boards. F1 retains the E13 circular button, optical sensor, FRAM and Waveshare 19192 display.
+The build generates `firmware/build/desk-knob.uf2`, `.bin`, `.hex`, and `.elf` for the RP2040 F1 PCB with external **Winbond W25Q16JVSNIQ 2 MB flash** at **0x10000000**.
 
 ## Build and program
 
@@ -10,7 +10,7 @@ bash firmware/bootstrap.sh
 python3 validation/check-firmware-image.py
 ```
 
-The bootstrap pins Raspberry Pi Pico SDK 2.2.0 (`a1438dff1d38bd9c65dbd693f0e5db4b9ae91779`), TinyUSB 0.21.0 (`dae3f9a366bfcddbf9dcf1b48d7500286a849539`) and Arm GNU 14.3.Rel1 (archive SHA-256 is checked). It installs dependencies locally; CMake, Ninja, host C++ and Python 3 are required. The supplied compiler archive is Linux x86_64. Other hosts can install a compatible Arm GNU compiler and run `make -C firmware PICO_TOOLCHAIN_PATH=/absolute/path/bin` after fetching the pinned SDK/TinyUSB. CMake obtains Pico's picotool 2.2.0 to generate UF2. SDK startup/linker code replaces the old STM32 startup.
+The bootstrap pins Raspberry Pi Pico SDK 2.2.0 (`a1438dff1d38bd9c65dbd693f0e5db4b9ae91779`), TinyUSB 0.21.0 (`dae3f9a366bfcddbf9dcf1b48d7500286a849539`) and Arm GNU 14.3.Rel1 (archive SHA-256 is checked). It installs dependencies locally; CMake, Ninja, host C++ and Python 3 are required. The supplied compiler archive is Linux x86_64. Other hosts can install a compatible Arm GNU compiler and run `make -C firmware PICO_TOOLCHAIN_PATH=/absolute/path/bin` after fetching the pinned SDK/TinyUSB. CMake obtains Pico's picotool 2.2.0 to generate UF2.
 
 J4 is the top-entry JST PH6 service connector. Pins 1–6 are **VTref 3.3V, SWDIO, SWCLK, RUN, GND, BOOTSEL**. USB powers the target; VTref is probe sense. Use a CMSIS-DAP probe or Raspberry Pi Debug Probe supported by OpenOCD's RP2040 target. [Physical connector map](../manufacturing/WIRING.md).
 
@@ -19,13 +19,13 @@ openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg \
   -c 'program firmware/build/desk-knob.elf verify reset exit'
 ```
 
-For USB recovery, bridge **J4 pin 6 BOOTSEL to pin 5 GND**, pulse **RUN (pin 4) to GND**, release RUN, then remove the BOOTSEL bridge. The ROM should expose **RPI-RP2**. Copy `desk-knob.uf2` onto that volume. Pin 6 reaches flash CS through R6 (1 kΩ); R7 (10 kΩ) pulls CS high. Do not use the old STM32 BOOT0-to-3.3V procedure. Verify both boot methods on the first assembled board. J4 is beneath the removable fixed screen; remove the programming harness before final assembly.
+For USB recovery, bridge **J4 pin 6 BOOTSEL to pin 5 GND**, pulse **RUN (pin 4) to GND**, release RUN, then remove the BOOTSEL bridge. The ROM should expose **RPI-RP2**. Copy `desk-knob.uf2` onto that volume. Pin 6 reaches flash CS through R6 (1 kΩ); R7 (10 kΩ) pulls CS high. Verify both boot methods on the first assembled board. J4 is beneath the removable fixed screen; remove the programming harness before final assembly.
 
 The schematic and generated `board-pins.h` share [reference/rp2040.json](../reference/rp2040.json); run `python3 scripts/generate-board-pins.py --check` after edits. RP2040 runs at 48 MHz from the USB PLL; the unused system PLL is powered down.
 
 ## Behaviour
 
-GPIO20/GPIO21 feed PIO0 state machine 0, using Raspberry Pi’s BSD-licensed quadrature program. PIO collects edges during display/FRAM transfers. The 4 MHz state machine clock supports a configured 400,000 edge/s acquisition ceiling; that is not a measured optical speed rating. Schmitt inputs are enabled; the previous STM32 timer digital filter is not present. The 48-slot ring gives **192 edges/revolution** and six edges per HID wheel unit (**32 units/turn**). Completed displacement ±192 increments the unsigned 64-bit total; reversal cancels unfinished progress. Sampling targets 2ms. An invalid journal, sample gap above 20ms or jump above 48 edges discards uncertain progress. Measure the actual usable speed envelope.
+GPIO20/GPIO21 feed PIO0 state machine 0, using Raspberry Pi’s BSD-licensed quadrature program. PIO collects edges during display/FRAM transfers. The 4 MHz state machine clock supports a configured 400,000 edge/s acquisition ceiling; that is not a measured optical speed rating. Schmitt inputs are enabled. The 48-slot ring gives **192 edges/revolution** and six edges per HID wheel unit (**32 units/turn**). Completed displacement ±192 increments the unsigned 64-bit total; reversal cancels unfinished progress. Sampling targets 2ms. An invalid journal, sample gap above 20ms or jump above 48 edges discards uncertain progress. Measure the actual usable speed envelope.
 
 The side-actuated GPIO0 front button uses the MCU's internal pull-up and 25ms debounce. Boot starts in Count-only mode. A short press changes Scroll / Count-only on release, clearing queued wheel motion while counting continues. A three-second hold clears/initializes FRAM once and does not change mode on release; the display shows progress and confirmation. A button held at boot or resume must be released before any action. Unused GPIOs remain at reset defaults; there is no separate reset button or LED. Detach/suspend clears motion queues; the powered-down optical sensor cannot measure turns while suspended. A new baseline is taken on resume.
 
@@ -49,7 +49,7 @@ Newline-terminated ASCII, maximum 63 bytes per command, DTR asserted. `scripts/c
 |---|---|
 | `STATUS` / `COUNT` | JSON with device/protocol/firmware identity, turns, progress, storage_ok, encoder_timer_running, scroll_on, rejected, lcd_transport_ok, host_data_fresh |
 | `RESET CONFIRM` | Commit zero or report storage failure |
-| `VERSION` | RP2040 F1 / firmware 6.0.0 / TinyUSB 0.21.0 |
+| `VERSION` | Desk Knob RP2040 F1 / firmware 6.0.0 / TinyUSB 0.21.0 |
 | `DASH …` | Validated clock/date/metrics; full field contract in companion guide |
 | `HELP` | Command list |
 

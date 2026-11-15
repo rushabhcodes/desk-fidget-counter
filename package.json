@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "test": "bash scripts/test-firmware.sh",
     "test:route-display": "bun test validation/copper-pour-visibility.test.ts",
+    "check:design": "bun validation/check-design.mjs",
     "check:netlist": "tsci check netlist index.circuit.tsx",
     "check:schematic": "tsci check schematic-placement index.circuit.tsx",
     "check:placement": "bun validation/check-placement.mjs",
@@ -23,7 +24,7 @@
   },
   "dependencies": {
     "react": "19.2.0",
-    "tscircuit": "0.0.3157"
+    "tscircuit": "0.0.3187"
   },
   "devDependencies": {
     "@types/bun": "1.3.11",
@@ -36,8 +37,5 @@
     "type": "git",
     "url": "https://github.com/rushabhcodes/desk-fidget-counter.git"
   },
-  "homepage": "https://tscircuit.com/rushabhcodes/desk-fidget-counter",
-  "overrides": {
-    "@tscircuit/circuit-json-util": "0.0.131"
-  }
+  "homepage": "https://tscircuit.com/rushabhcodes/desk-fidget-counter"
 }

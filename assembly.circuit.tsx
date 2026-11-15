@@ -1,26 +1,40 @@
 // SPDX-License-Identifier: MIT
 import { assembly } from "tscircuit"
 import Board from "./index.circuit"
-import parts from "./mechanical/cad/parts.json"
-// The platform resolves these included assets relative to the project.
-const assetBase = "./mechanical/cad/"
+import dimensions from "./mechanical/parameters.json"
+
+const printedParts = [
+  { name: "base", color: "#344752" },
+  { name: "rotor-carrier", color: "#6b8797" },
+  { name: "knob", color: "#e9bd65" },
+  { name: "display-mount", color: "#95a5ad" },
+  { name: "button-cap", color: "#26343d" },
+]
+const hardware = [
+  { name: "bearing", label: "6712ZZ bearing" },
+  { name: "display", label: "1.28-inch LCD" },
+  { name: "harness", label: "H1 display harness" },
+  { name: "pads-and-adhesive", label: "Foam pads and adhesive" },
+  { name: "screws", label: "Four M2 screws" },
+]
+
+function model(name: string) {
+  return {
+    objUrl: `./mechanical/cad/${name}.obj`,
+    modelOriginPosition: { x: 0, y: 0, z: 0 },
+    // The meshes use the enclosure floor as Z=0. The PCB viewer uses its midplane.
+    positionOffset: { x: 0, y: 0, z: -(dimensions.pcb_bottom_z + dimensions.pcb_thickness / 2) },
+  }
+}
 
 export default () => (
   <assembly.device name="DESK_KNOB_ASSEMBLY">
     <Board />
-    {parts.map(part => {
-      const cadModel = {
-        objUrl: `${assetBase}${part.asset}`,
-        modelOriginPosition: { x: 0, y: 0, z: 0 },
-        modelUnitToMmScale: 1,
-      }
-      return part.printed ? (
-        <assembly.printedpart key={part.name} name={part.name} color={part.color}
-          material="pla" cadModel={cadModel} />
-      ) : (
-        <assembly.part key={part.name} name={part.name}
-          displayName={part.description} cadModel={cadModel} />
-      )
-    })}
+    {printedParts.map(({ name, color }) => (
+      <assembly.printedpart key={name} name={name} color={color} material="pla" cadModel={model(name)} />
+    ))}
+    {hardware.map(({ name, label }) => (
+      <assembly.part key={name} name={name} displayName={label} cadModel={model(name)} />
+    ))}
   </assembly.device>
 )

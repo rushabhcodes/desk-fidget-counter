@@ -1,29 +1,5 @@
 {
-  "lqfp48": {
-    "step": "mechanical/vendor/step/LQFP-48_7x7mm_P0.5mm.step",
-    "obj": "mechanical/vendor/obj/lqfp48.obj",
-    "source": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/blob/master/Package_QFP.3dshapes/LQFP-48_7x7mm_P0.5mm.step",
-    "bounds": [
-      [
-        -4.5,
-        -4.5,
-        -2.220446049250313e-16
-      ],
-      [
-        4.5,
-        4.5,
-        1.5
-      ]
-    ],
-    "size": {
-      "x": 9.0,
-      "y": 9.0,
-      "z": 1.5000000000000002
-    },
-    "pin_tail_trim_mm": null
-  },
   "soic8": {
-    "step": "mechanical/vendor/step/SOIC-8_3.9x4.9mm_P1.27mm.step",
     "obj": "mechanical/vendor/obj/soic8.obj",
     "source": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.step",
     "bounds": [
@@ -42,11 +18,9 @@
       "x": 6.0,
       "y": 4.900000095367432,
       "z": 1.7500000000000002
-    },
-    "pin_tail_trim_mm": null
+    }
   },
   "sot23-5": {
-    "step": "mechanical/vendor/step/SOT-23-5.step",
     "obj": "mechanical/vendor/obj/sot23-5.obj",
     "source": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/blob/master/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step",
     "bounds": [
@@ -65,11 +39,9 @@
       "x": 2.799999952316284,
       "y": 2.9000000953674316,
       "z": 1.5499999523162842
-    },
-    "pin_tail_trim_mm": null
+    }
   },
   "sot23-6": {
-    "step": "mechanical/vendor/step/SOT-23-6.step",
     "obj": "mechanical/vendor/obj/sot23-6.obj",
     "source": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/blob/master/Package_TO_SOT_SMD.3dshapes/SOT-23-6.step",
     "bounds": [
@@ -88,11 +60,9 @@
       "x": 2.799999952316284,
       "y": 2.9000000953674316,
       "z": 1.5499999523162842
-    },
-    "pin_tail_trim_mm": null
+    }
   },
   "sc70-6": {
-    "step": "mechanical/vendor/step/SOT-363_SC-70-6.step",
     "obj": "mechanical/vendor/obj/sc70-6.obj",
     "source": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/blob/master/Package_TO_SOT_SMD.3dshapes/SOT-363_SC-70-6.step",
     "bounds": [
@@ -111,11 +81,9 @@
       "x": 2.0999999046325684,
       "y": 2.0,
       "z": 1.100000023841858
-    },
-    "pin_tail_trim_mm": null
+    }
   },
   "c0603": {
-    "step": "mechanical/vendor/step/C_0603_1608Metric.step",
     "obj": "mechanical/vendor/obj/c0603.obj",
     "source": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/blob/master/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
     "bounds": [
@@ -134,11 +102,9 @@
       "x": 1.600000023841858,
       "y": 0.800000011920929,
       "z": 0.800000011920929
-    },
-    "pin_tail_trim_mm": null
+    }
   },
   "c0805": {
-    "step": "mechanical/vendor/step/C_0805_2012Metric.step",
     "obj": "mechanical/vendor/obj/c0805.obj",
     "source": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/blob/master/Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
     "bounds": [
@@ -157,11 +123,9 @@
       "x": 2.0,
       "y": 1.25,
       "z": 1.25
-    },
-    "pin_tail_trim_mm": null
+    }
   },
   "r0603": {
-    "step": "mechanical/vendor/step/R_0603_1608Metric.step",
     "obj": "mechanical/vendor/obj/r0603.obj",
     "source": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/blob/master/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
     "bounds": [
@@ -180,57 +144,9 @@
       "x": 1.600000023841858,
       "y": 0.800000011920929,
       "z": 0.44999998807907104
-    },
-    "pin_tail_trim_mm": null
-  },
-  "sod323": {
-    "step": "mechanical/vendor/step/D_SOD-323.step",
-    "obj": "mechanical/vendor/obj/sod323.obj",
-    "source": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/blob/master/Diode_SMD.3dshapes/D_SOD-323.step",
-    "bounds": [
-      [
-        -1.25,
-        -0.625,
-        -5.551115123125783e-17
-      ],
-      [
-        1.25,
-        0.625,
-        1.1100000143051147
-      ]
-    ],
-    "size": {
-      "x": 2.5,
-      "y": 1.25,
-      "z": 1.1100000143051147
-    },
-    "pin_tail_trim_mm": null
-  },
-  "led0603": {
-    "step": "mechanical/vendor/step/LED_0603_1608Metric.step",
-    "obj": "mechanical/vendor/obj/led0603.obj",
-    "source": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/blob/master/LED_SMD.3dshapes/LED_0603_1608Metric.step",
-    "bounds": [
-      [
-        -0.800000011920929,
-        -0.4000000059604645,
-        -3.469446951953614e-18
-      ],
-      [
-        0.800000011920929,
-        0.4000000059604645,
-        1.100000023841858
-      ]
-    ],
-    "size": {
-      "x": 1.600000023841858,
-      "y": 0.800000011920929,
-      "z": 1.100000023841858
-    },
-    "pin_tail_trim_mm": null
+    }
   },
   "jst-ph6": {
-    "step": "mechanical/vendor/step/JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical.step",
     "obj": "mechanical/vendor/obj/jst-ph6.obj",
     "source": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/blob/master/Connector_JST.3dshapes/JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical.step",
     "bounds": [
@@ -249,31 +165,7 @@
       "x": 13.899999856948853,
       "y": 4.549999952316284,
       "z": 8.4
-    },
-    "pin_tail_trim_mm": 0.8
-  },
-  "jst-ph8": {
-    "step": "mechanical/vendor/step/JST_PH_S8B-PH-K_1x08_P2.00mm_Horizontal.step",
-    "obj": "mechanical/vendor/obj/jst-ph8.obj",
-    "source": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/blob/master/Connector_JST.3dshapes/JST_PH_S8B-PH-K_1x08_P2.00mm_Horizontal.step",
-    "bounds": [
-      [
-        -8.950000047683716,
-        -6.25,
-        -2.4
-      ],
-      [
-        8.949999809265137,
-        1.350000023841858,
-        4.849999904632568
-      ]
-    ],
-    "size": {
-      "x": 17.899999856948853,
-      "y": 7.600000023841858,
-      "z": 7.249999904632569
-    },
-    "pin_tail_trim_mm": 0.8
+    }
   },
   "tcut1600": {
     "obj": "mechanical/vendor/obj/tcut1600.obj",
@@ -296,29 +188,7 @@
       "z": 5.7
     }
   },
-  "g12ah": {
-    "obj": "mechanical/vendor/obj/g12ah.obj",
-    "source": "https://www.nkkswitches.com/pdf/Gtoggles.pdf",
-    "bounds": [
-      [
-        -3.5,
-        -1.0499999999999998,
-        -2.4
-      ],
-      [
-        3.5,
-        11.304251681231928,
-        5.134497392516472
-      ]
-    ],
-    "size": {
-      "x": 7.0,
-      "y": 12.35425168123193,
-      "z": 7.534497392516473
-    }
-  },
   "b3u3000": {
-    "step": "mechanical/vendor/step/SW_SPST_B3U-3000P.step",
     "obj": "mechanical/vendor/obj/b3u3000.obj",
     "source": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/blob/master/Button_Switch_SMD.3dshapes/SW_SPST_B3U-3000P.step",
     "bounds": [
@@ -337,12 +207,9 @@
       "x": 4.0,
       "y": 3.200000047683716,
       "z": 1.2000000476837158
-    },
-    "pin_tail_trim_mm": null,
-    "collision_mesh": "mechanical/vendor/solid/b3u3000.ply"
+    }
   },
   "c0402": {
-    "step": "mechanical/vendor/step/C_0402_1005Metric.step",
     "obj": "mechanical/vendor/obj/c0402.obj",
     "source": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/blob/master/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
     "bounds": [
@@ -361,101 +228,11 @@
       "x": 1.0,
       "y": 0.5,
       "z": 0.5
-    },
-    "pin_tail_trim_mm": null
-  },
-  "header8-ra": {
-    "step": "mechanical/vendor/step/PinHeader_1x08_P2.54mm_Horizontal.step",
-    "obj": "mechanical/vendor/obj/header8-ra.obj",
-    "source": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/blob/master/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x08_P2.54mm_Horizontal.step",
-    "bounds": [
-      [
-        -10.159999237060546,
-        -10.03999996185303,
-        -2.4
-      ],
-      [
-        10.159999980926514,
-        0.3199999928474426,
-        2.5399999618530273
-      ]
-    ],
-    "size": {
-      "x": 20.31999921798706,
-      "y": 10.359999954700472,
-      "z": 4.939999961853028
-    },
-    "pin_tail_trim_mm": null
-  },
-  "usb-c": {
-    "step": "mechanical/vendor/step/TYPEC_309_ACP16L65.step",
-    "obj": "mechanical/vendor/obj/TYPEC_309_ACP16L65.obj",
-    "collision_mesh": "mechanical/vendor/solid/TYPEC_309_ACP16L65.ply",
-    "source": "tsci import --jlcpcb --use-exact-footprint --exclude-pin-attributes --download C2909598",
-    "manufacturer": "XUNPU",
-    "MPN": "TYPEC-309-ACP16L65",
-    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/dbb6f51f70425fe96e02b36f397cda9f.pdf?productCode=C2909598",
-    "model_origin": {
-      "x": 0,
-      "y": 6.216506999999937,
-      "z": 0.09
-    },
-    "datum_note": "Rigid Z alignment to the SMT lead seating plane; unscaled body top is 3.161mm above PCB, consistent with 3.16mm drawing. Imported footprint and supplier assets are byte-identical.",
-    "bounds": [
-      [
-        -4.47,
-        1.58,
-        -0.91
-      ],
-      [
-        4.47,
-        8.378,
-        3.251
-      ]
-    ],
-    "size": {
-      "x": 8.94,
-      "y": 6.798,
-      "z": 4.161
     }
   },
-  "header2x4-ra": {
-    "step": "imports/jlc/A_61300821021/A_61300821021.step",
-    "obj": "mechanical/vendor/obj/header2x4-ra.obj",
-    "collision_mesh": "mechanical/vendor/solid/header2x4-ra.ply",
-    "source": "tsci import --jlcpcb --use-exact-footprint --exclude-pin-attributes --download C5517754",
-    "manufacturer": "Wurth Elektronik",
-    "MPN": "61300821021",
-    "datasheet": "https://www.we-online.com/components/products/datasheet/61300821021.pdf",
-    "bounds": [
-      [
-        -5.080012624,
-        -11.25000291,
-        -2.4
-      ],
-      [
-        5.089987453,
-        1.649996709,
-        5.00000579
-      ]
-    ],
-    "size": {
-      "x": 10.17,
-      "y": 12.9,
-      "z": 7.40000579
-    },
-    "pin_tail_trim_mm": 0.8,
-    "datum_note": "Rigid original import datum subtraction (0.0000127,4.8000031,-0.280006), no scaling. Only through-hole tails clipped to <=0.8mm below a 1.6mm PCB for closure. Original full STEP/OBJ retained unchanged in imports.",
-    "derivative_generator": "mechanical/vendor/generate-display-header.py",
-    "supplier_model_geometry_unscaled": true
-  },
   "jst-sh8": {
-    "step": "imports/jlc/SM08B_SRSS_TB_LF__SN_/SM08B_SRSS_TB_LF__SN_.step",
     "obj": "mechanical/vendor/obj/jst-sh8.obj",
-    "collision_mesh": "mechanical/vendor/solid/jst-sh8.ply",
     "source": "tsci import --jlcpcb --use-exact-footprint --exclude-pin-attributes --download C160407",
-    "manufacturer": "JST",
-    "MPN": "SM08B-SRSS-TB(LF)(SN)",
     "datasheet": "https://www.jst-mfg.com/product/pdf/eng/eSH.pdf",
     "bounds": [
       [
@@ -473,21 +250,11 @@
       "x": 10.0,
       "y": 4.950000047683716,
       "z": 2.911000022664666
-    },
-    "datum_note": "Rigid supplier datum subtraction (3.5,0.4067309,-0.01); no scaling, trimming or altered footprint.",
-    "derivative_generator": "mechanical/vendor/generate-jst-sh8.py",
-    "supplier_model_geometry_unscaled": true
+    }
   },
   "rp2040": {
-    "step": "mechanical/vendor/step/RP2040.step",
     "obj": "mechanical/vendor/obj/rp2040.obj",
     "source": "https://modelcdn.tscircuit.com/easyeda_models/assets/C2040.obj?uuid=76b360a9d4c54384a4e47d7e5af156df",
-    "source_obj_sha256": "a3a668d5b1ab3b8962838676908b1a52503a1374525738f51d09eef15bbcd39e",
-    "model_origin_translation_mm": [
-      0,
-      0,
-      0.02
-    ],
     "bounds": [
       [
         -3.51,
@@ -504,23 +271,11 @@
       "x": 7.02,
       "y": 7.02,
       "z": 0.87
-    },
-    "pin_tail_trim_mm": null,
-    "source_step_sha256": "174a866c06fe9b824f197259a77cb3b39625ba986ddd7214fb32f0d873eb4bbd",
-    "tessellation": "Original supplier STEP, 0.03mm chordal / 0.15rad angular deflection; rigid translation only; no rescaling.",
-    "collision_mesh": "mechanical/vendor/solid/rp2040.ply",
-    "derivative_generator": "mechanical/vendor/generate-rp2040.py"
+    }
   },
   "abm8": {
-    "step": "mechanical/vendor/step/ABM8_272_T3.step",
     "obj": "mechanical/vendor/obj/abm8.obj",
     "source": "https://modelcdn.tscircuit.com/easyeda_models/assets/C20625731.obj?uuid=02485e56ba8d4732a26526d2983fc729",
-    "source_obj_sha256": "4b75001f08c9e627eb8c88ca2c599b8b278cbe76d399495cfd15b2fc366c45a7",
-    "model_origin_translation_mm": [
-      0,
-      0,
-      0
-    ],
     "bounds": [
       [
         -1.6,
@@ -537,11 +292,6 @@
       "x": 3.2,
       "y": 2.5,
       "z": 0.701
-    },
-    "pin_tail_trim_mm": null,
-    "source_step_sha256": "55aee3da5b1518e84230f692ed298823bc71771ac97e871a21b265f0b4f8232b",
-    "tessellation": "Original supplier STEP, 0.03mm chordal / 0.15rad angular deflection; rigid translation only; no rescaling.",
-    "collision_mesh": "mechanical/vendor/solid/abm8.ply",
-    "derivative_generator": "mechanical/vendor/generate-rp2040.py"
+    }
   }
 }
