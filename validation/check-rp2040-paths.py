@@ -80,5 +80,5 @@ for name in ['XIN','XOUT','XTAL_OUT','QSPI_SS','QSPI_SCLK','QSPI_SD0','QSPI_SD1'
  if name in ['XIN','XOUT','XTAL_OUT']:assert vias==0,(name,'oscillator must remain on top copper')
  signals.append({'net':name,'total_copper_length_mm':round(length,4),'via_count':vias})
  print(name,'track length',round(sum(t.GetLength()/1e6 for t in ts if not isinstance(t,pcbnew.PCB_VIA)),3),'vias',sum(isinstance(t,pcbnew.PCB_VIA) for t in ts),flush=True)
-report={'status':'pass','board_sha256':hashlib.sha256(Path(sys.argv[1]).read_bytes()).hexdigest(),'source_circuit_sha256':hashlib.sha256(Path('dist/index/circuit.json').read_bytes()).hexdigest(),'note':'Limits are project engineering budgets; physical bring-up and signal integrity still require a prototype. Lengths are planar routed copper including pad centroids.','bypasses':result,'local_signals':signals}
+report={'status':'pass','board_sha256':hashlib.sha256(Path(sys.argv[1]).read_bytes()).hexdigest(),'source_circuit_sha256':hashlib.sha256(Path('checks/pcb.circuit.json').read_bytes()).hexdigest(),'note':'Limits are project engineering budgets; physical bring-up and signal integrity still require a prototype. Lengths are planar routed copper including pad centroids.','bypasses':result,'local_signals':signals}
 Path(sys.argv[2]).write_text(json.dumps(report,indent=2)+'\n')

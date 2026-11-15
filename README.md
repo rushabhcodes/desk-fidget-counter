@@ -7,7 +7,7 @@ The Desk fidget counter is a USB-powered scroll ring with a fixed 1.28-inch disp
 The device uses one two-layer RP2040 F1 PCB with 52 fitted components and five printed parts. The enclosure measures Ø89.4 × 19.5 mm and opens from the bottom for board service.
 
 - [Assembly, fit, and parts list](ASSEMBLY.md)
-- [Five printable parts](mechanical/stl/) · [Assembled CAD](mechanical/assembled.glb) · [Exploded CAD](mechanical/exploded.glb)
+- [Engineering drawing](mechanical/classic-f1-service.svg) · [Five printable parts](mechanical/stl/) · [Assembled CAD](mechanical/assembled.glb) · [Exploded CAD](mechanical/exploded.glb)
 - [PCB fabrication files](manufacturing/README.md) · [Display and programming wiring](manufacturing/WIRING.md)
 - [Firmware](firmware/README.md) · [USB dashboard companion](companion/README.md)
 
@@ -19,10 +19,15 @@ bun run build
 bun run dev
 ```
 
-`assembly.circuit.tsx` opens the complete assembly in the viewer. `index.circuit.tsx` is the same board on its own for fabrication. The build writes Circuit JSON under `dist/`. The lockfile pins tscircuit `0.0.3187`.
+`assembly.circuit.tsx` is the only preview build. It contains the F1 PCB, the enclosure and the native service drawing. In the local **3D** tab, right-click the model and choose **Advanced → Exploded view…**. Play, step or scrub through the service stages. Zoom out to fit the full stack.
+
+Run `bun run drawing` after the build to export `dist/assembly/drawings/classic-f1-service.svg`. The drawing uses the same stages as the 3D view. The checked-in SVG is also available in the package files while hosted drawing tools add support for exploded sheets.
+
+For PCB fabrication or validation, run `bun run build:pcb` to export the bare board to `checks/pcb.circuit.json`. This local file is separate from the published preview.
 
 ```sh
 bun run typecheck
+bun run build:pcb
 bun run check:netlist && bun run check:schematic && bun run check:placement
 bun run check:design && bun run check:footprints && bun run check:shorts && bun run check:assembly
 bun run test && bun run test:route-display

@@ -17,6 +17,7 @@
   },
   "include": [
     "*.tsx",
-    "*.ts"
+    "*.ts",
+    "scripts/export-assembly-drawing.ts"
   ]
 }

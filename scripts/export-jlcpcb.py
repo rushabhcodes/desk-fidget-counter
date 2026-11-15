@@ -14,7 +14,7 @@ read_csv = lambda path: list(csv.DictReader(path.open(newline='')))
 bom = [r for r in read_csv(args.input_dir / 'BOM.csv') if r['Populate'] == 'YES']
 placements = read_csv(args.input_dir / 'pick-and-place.csv')
 catalogue = json.loads((ROOT / 'reference/jlcpcb-parts.json').read_text())['parts']
-cj = json.loads((ROOT / 'dist/index/circuit.json').read_text())
+cj = json.loads((ROOT / 'checks/pcb.circuit.json').read_text())
 sources = {x['name']: x for x in cj if x['type'] == 'source_component'}
 components = {x['source_component_id']: x for x in cj if x['type'] == 'pcb_component'}
 source_ports = {x['source_port_id']: x for x in cj if x['type'] == 'source_port'}
@@ -90,7 +90,7 @@ report = {
     'stock': 'Not reserved or checkout-verified; match exact manufacturer and MPN before payment.',
     'input_hashes': {'temporary/BOM.csv': sha(args.input_dir / 'BOM.csv'),
                      'temporary/pick-and-place.csv': sha(args.input_dir / 'pick-and-place.csv'),
-                     **{path: sha(ROOT / path) for path in ['dist/index/circuit.json', 'reference/jlcpcb-parts.json']}},
+                     **{path: sha(ROOT / path) for path in ['checks/pcb.circuit.json', 'reference/jlcpcb-parts.json']}},
     'output_hashes': {p.name: sha(p) for p in sorted(OUT.glob('*.csv'))},
     'supplier_upload': 'No upload claimed for this revision. Final JLCPCB part matching, feeder origin and rotation preview must correspond to these exact current files.'
 }

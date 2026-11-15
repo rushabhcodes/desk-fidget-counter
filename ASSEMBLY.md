@@ -23,6 +23,8 @@ Use the [bearing fit coupon](mechanical/stl/fit-coupon.stl) with the actual bear
 
 ## Service
 
-Unplug USB. Remove the two upper screws and lift the display mount. Support the display while disconnecting H1. Remove the underside screws and lift the grip, bearing and rotor carrier together. Support the loose button as you lift the board through the front clearance channel.
+Unplug USB. Remove the two upper screws and lift the display mount. Support the display while pulling the H1 plug toward the center of the PCB to disconnect it from J6. Lift the display and harness. Remove the underside screws and lift the grip, bearing and rotor carrier together. Support the loose button as you lift the board through the front clearance channel.
+
+The [engineering drawing](mechanical/classic-f1-service.svg) labels each assembly layer. The native 3D view separates the base from the stationary PCB and shows H1 disengaging before the display lifts. The playback treats the harness as a rigid part.
 
 The reviewed CAD uses nominal fits. First-build checks include cable slack, button return force, bearing retention and screen pressure. [Assembled model](mechanical/assembled.glb) · [Exploded model](mechanical/exploded.glb)

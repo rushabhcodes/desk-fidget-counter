@@ -15,8 +15,8 @@ Select the standard two-layer 1 oz stackup and review the plotted boards and com
 ## Rebuild the PCB exports
 
 ```sh
-bun run build
-bun run tsci export dist/index/circuit.json -f kicad_pcb -o /tmp/desk-fidget-counter-raw.kicad_pcb
+bun run build:pcb
+bun run tsci export checks/pcb.circuit.json -f kicad_pcb -o /tmp/desk-fidget-counter-raw.kicad_pcb
 python3 scripts/export-fabrication.py /tmp/desk-fidget-counter-raw.kicad_pcb --check-only
 ```
 

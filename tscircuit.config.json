@@ -2,13 +2,13 @@
   "mainEntrypoint": "assembly.circuit.tsx",
   "previewComponentPath": "assembly.circuit.tsx",
   "siteDefaultComponentPath": "assembly.circuit.tsx",
+  "includeBoardFiles": ["assembly.circuit.tsx"],
   "build": {
     "workerTimeoutMs": 1200000
   },
   "ignoredFiles": [
     "node_modules/**",
     "dist/index/**",
-    "dist/assembly/**",
     "dist/placement/**",
     "dist/checks/**",
     "dist/pcb.glb",

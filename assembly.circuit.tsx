@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 import { assembly } from "tscircuit"
+import { AssemblyDrawing, ServiceExplosion } from "./assembly-drawing"
 import Board from "./index.circuit"
 import dimensions from "./mechanical/parameters.json"
 
@@ -12,10 +13,11 @@ const printedParts = [
 ]
 const hardware = [
   { name: "bearing", label: "6712ZZ bearing" },
-  { name: "display", label: "1.28-inch LCD" },
+  { name: "lcd-module", label: "1.28-inch LCD" },
   { name: "harness", label: "H1 display harness" },
   { name: "pads-and-adhesive", label: "Foam pads and adhesive" },
-  { name: "screws", label: "Four M2 screws" },
+  { name: "display-screws", label: "Two M2 × 10 mm display screws" },
+  { name: "underside-screws", label: "Two M2 × 8 mm underside screws" },
 ]
 
 function model(name: string) {
@@ -36,5 +38,7 @@ export default () => (
     {hardware.map(({ name, label }) => (
       <assembly.part key={name} name={name} displayName={label} cadModel={model(name)} />
     ))}
+    <ServiceExplosion />
+    <AssemblyDrawing />
   </assembly.device>
 )

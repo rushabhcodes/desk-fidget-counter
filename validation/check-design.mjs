@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import { checkPadPadClearance } from '@tscircuit/checks'
 const fabrication=JSON.parse(fs.readFileSync('reference/fabrication-rules.json','utf8'))
-const cj=JSON.parse(fs.readFileSync(process.argv[2]??'dist/index/circuit.json','utf8'))
+const cj=JSON.parse(fs.readFileSync(process.argv[2]??'checks/pcb.circuit.json','utf8'))
 const components=new Map(cj.filter(x=>x.type==='source_component').map(x=>[x.name,x]))
 const ports=cj.filter(x=>x.type==='source_port')
 const nets=new Map(cj.filter(x=>x.type==='source_net').map(x=>[x.name,x.source_net_id]))

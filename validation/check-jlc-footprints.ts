@@ -6,7 +6,7 @@ import crypto from "node:crypto"
 import assert from "node:assert/strict"
 import { jlcParts } from "../jlc-parts"
 
-const cj = JSON.parse(fs.readFileSync(process.argv[2] ?? "dist/index/circuit.json", "utf8"))
+const cj = JSON.parse(fs.readFileSync(process.argv[2] ?? "checks/pcb.circuit.json", "utf8"))
 const audit = JSON.parse(fs.readFileSync("reference/jlcpcb-footprints.json", "utf8"))
 const sourcePorts = new Map(cj.filter((x:any)=>x.type==="source_port").map((x:any)=>[x.source_port_id,x]))
 const pcbPorts = new Map(cj.filter((x:any)=>x.type==="pcb_port").map((x:any)=>[x.pcb_port_id,x]))

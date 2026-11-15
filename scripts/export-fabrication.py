@@ -48,7 +48,7 @@ for t in empty_tracks:
 native_routes=routed_copper(b)
 # Keep boards alive while pcbnew's footprint/zone proxy objects are in scope.
 loaded_boards=[b]
-source=json.loads((ROOT/'dist/index/circuit.json').read_text())
+source=json.loads((ROOT/'checks/pcb.circuit.json').read_text())
 expected={c['name'] for c in source if c['type']=='source_component'}
 assert {f.GetReference() for f in b.GetFootprints() if f.GetReference()}==expected, 'Raw KiCad export is stale; export the current circuit JSON first'
 source_names={c['source_component_id']:c['name'] for c in source if c['type']=='source_component'}
@@ -168,7 +168,7 @@ assert not r['violations'] and not r['unconnected_items'], 'DRC is not clean'
 final_board=pcbnew.LoadBoard(str(boardpath));loaded_boards.append(final_board)
 assert routed_copper(final_board)==native_routes, 'Fabrication export must not change any native trace or via'
 (REPORT/'fabrication-check.json').write_text(json.dumps({
- 'source_circuit_sha256':hashlib.sha256((ROOT/'dist/index/circuit.json').read_bytes()).hexdigest(),
+ 'source_circuit_sha256':hashlib.sha256((ROOT/'checks/pcb.circuit.json').read_bytes()).hexdigest(),
  'rules_sha256':hashlib.sha256((ROOT/'reference/fabrication-rules.json').read_bytes()).hexdigest(),
  'verified_physical_pads':len(checked),'pad_centres_envelopes_and_drills_preserved':True,
  'native_traces_and_vias_unchanged':True,'quantized_duplicate_zero_length_export_segments_omitted':empty_export_segments,'DRC_violations':len(r['violations']),

@@ -11,7 +11,7 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run typecheck && bun run test:route-display
       - run: bun run check:netlist && bun run check:schematic
-      - run: bun run build
+      - run: bun run build && bun run build:pcb && bun run drawing
       - run: bun run check:placement && bun run check:design && bun run check:footprints && bun run check:shorts && bun run check:assembly
       - uses: actions/upload-artifact@v4
         with:
