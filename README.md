@@ -21,6 +21,15 @@ bun run dev
 
 `assembly.circuit.tsx` is the only preview build. It contains the F1 PCB, the enclosure and the native service drawing. In the local **3D** tab, right-click the model and choose **Advanced → Exploded view…**. Play, step or scrub through the service stages. Zoom out to fit the full stack.
 
+Open **System** to see how the ring, controller, display and laptop exchange signals and how USB powers them. Select a block to find its PCB components. Run `bun run build --system-svgs` to export `dist/assembly/system.svg`.
+
+The **Schematic** tab has two sheets.
+
+1. **controller** covers the USB-C interface, voltage rails, RP2040 supply and programming, flash and clock.
+2. **peripherals** covers the optical encoder, application GPIO, mode button, display harness and FRAM.
+
+Matching net labels identify connections across sections and sheets.
+
 Run `bun run drawing` after the build to export `dist/assembly/drawings/classic-f1-service.svg`. The drawing uses the same stages as the 3D view. The checked-in SVG is also available in the package files while hosted drawing tools add support for exploded sheets.
 
 For PCB fabrication or validation, run `bun run build:pcb` to export the bare board to `checks/pcb.circuit.json`. This local file is separate from the published preview.

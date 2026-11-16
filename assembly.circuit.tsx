@@ -3,6 +3,7 @@ import { assembly } from "tscircuit"
 import { AssemblyDrawing, ServiceExplosion } from "./assembly-drawing"
 import Board from "./index.circuit"
 import dimensions from "./mechanical/parameters.json"
+import { SystemDiagram } from "./system-diagram"
 
 const printedParts = [
   { name: "base", color: "#344752" },
@@ -31,7 +32,9 @@ function model(name: string) {
 
 export default () => (
   <assembly.device name="DESK_KNOB_ASSEMBLY">
-    <Board />
+    <Board>
+      <SystemDiagram />
+    </Board>
     {printedParts.map(({ name, color }) => (
       <assembly.printedpart key={name} name={name} color={color} material="pla" cadModel={model(name)} />
     ))}
